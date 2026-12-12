@@ -104,6 +104,8 @@ in [docs/architecture.md](docs/architecture.md).
 
 ## Status
 
+For a small, reproducible offline retrieval example and an honest failure case, see the [retrieval case study](docs/retrieval-case-study.md). This example is part of the semantic-retrieval branch in PR #2.
+
 Days 1–4 are complete: foundation, file ingestion, normalization, chunking,
 incremental corpus lifecycle, offline and OpenAI-compatible embeddings, and a
 persisted local vector index. Retrieval, grounded generation, evaluation, API,

@@ -24,6 +24,8 @@ class SemanticRetriever:
         if query.mode not in {"semantic", "hybrid"}:
             msg = "semantic retriever only supports semantic or hybrid query modes"
             raise ValueError(msg)
+        if self._index.size == 0:
+            return RetrievalResult(query=query)
         query_vector = self._provider.embed_query(query.text)
         candidate_limit = self._index.size if query.source is not None else query.limit
         hits = self._index.search(query_vector, limit=candidate_limit)

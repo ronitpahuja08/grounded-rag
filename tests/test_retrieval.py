@@ -70,3 +70,12 @@ def test_source_filter_fills_the_requested_limit_and_re_ranks_hits() -> None:
 
     assert {hit.chunk.id for hit in result.hits} == {"guide-one", "guide-two"}
     assert [hit.rank for hit in result.hits] == [1, 2]
+
+
+@pytest.mark.parametrize("source", [None, "guide.md"])
+def test_empty_index_returns_no_hits(source: str | None) -> None:
+    provider = LocalHashEmbeddingProvider(dimensions=32)
+    retriever = SemanticRetriever(InMemoryVectorIndex(dimensions=32), provider)
+    query = RetrievalQuery(text="find evidence", source=source)
+
+    assert retriever.retrieve(query).hits == ()
